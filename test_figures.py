@@ -1,4 +1,3 @@
-
 import unittest
 import math
 
@@ -85,6 +84,22 @@ class CircleTestCase(unittest.TestCase):
     def test_perimeter_12(self):
         self.assertAlmostEqual(circle.perimeter(0.5), math.pi)
 
+    def test_area_negative_radius(self):
+        with self.assertRaises(ValueError):
+            circle.area(-1)
+
+    def test_perimeter_negative_radius(self):
+        with self.assertRaises(ValueError):
+            circle.perimeter(-1)
+
+    def test_area_string_input(self):
+        with self.assertRaises(TypeError):
+            circle.area("abc")
+
+    def test_perimeter_string_input(self):
+        with self.assertRaises(TypeError):
+            circle.perimeter("abc")
+
 
 class RectangleTestCase(unittest.TestCase):
 
@@ -162,6 +177,22 @@ class RectangleTestCase(unittest.TestCase):
 
     def test_perimeter_12(self):
         self.assertEqual(rectangle.perimeter(5, 0), 10)
+
+    def test_area_negative_side(self):
+        with self.assertRaises(ValueError):
+            rectangle.area(-2, 5)
+
+    def test_perimeter_negative_side(self):
+        with self.assertRaises(ValueError):
+            rectangle.perimeter(3, -4)
+
+    def test_area_string_input(self):
+        with self.assertRaises(TypeError):
+            rectangle.area("abc", 5)
+
+    def test_perimeter_string_input(self):
+        with self.assertRaises(TypeError):
+            rectangle.perimeter(3, "abc")
 
 
 class SquareTestCase(unittest.TestCase):
@@ -241,6 +272,22 @@ class SquareTestCase(unittest.TestCase):
     def test_perimeter_12(self):
         self.assertEqual(square.perimeter(0.5), 2)
 
+    def test_area_negative_side(self):
+        with self.assertRaises(ValueError):
+            square.area(-3)
+
+    def test_perimeter_negative_side(self):
+        with self.assertRaises(ValueError):
+            square.perimeter(-3)
+
+    def test_area_string_input(self):
+        with self.assertRaises(TypeError):
+            square.area("abc")
+
+    def test_perimeter_string_input(self):
+        with self.assertRaises(TypeError):
+            square.perimeter("abc")
+
 
 class TriangleTestCase(unittest.TestCase):
 
@@ -315,8 +362,26 @@ class TriangleTestCase(unittest.TestCase):
 
     def test_perimeter_11(self):
         self.assertEqual(triangle.perimeter(0.5, 1, 1.5), 3)
+
     def test_perimeter_12(self):
         self.assertEqual(triangle.perimeter(2, 2, 2), 6)
+
+    def test_area_negative_side(self):
+        with self.assertRaises(ValueError):
+            triangle.area(-3, 4)
+
+    def test_perimeter_negative_side(self):
+        with self.assertRaises(ValueError):
+            triangle.perimeter(-3, 4, 5)
+
+    def test_area_string_input(self):
+        with self.assertRaises(TypeError):
+            triangle.area("abc", 4)
+
+    def test_perimeter_string_input(self):
+        with self.assertRaises(TypeError):
+            triangle.perimeter(3, "abc", 5)
+
 
 if __name__ == '__main__':
     unittest.main()
